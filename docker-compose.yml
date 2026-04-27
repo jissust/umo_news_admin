@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_DB: umo_news_admin
+      POSTGRES_USER: umo
+      POSTGRES_PASSWORD: umo1234!
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  strapi:
+    build:
+      context: .
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
